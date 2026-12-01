@@ -97,9 +97,9 @@
   "text": "3VL Digital designs custom websites for small businesses from Setauket, Stony Brook and Port Jefferson to all of Long Island, plus AI chatbots, company dashboards and short video. You run the business. They write it, design it, test it, host it and keep it updated, and you approve it before anyone else sees it."
  },
  "work": {
-  "k": "Our work",
-  "t": "Open it up. *Look around.*",
-  "text": "Websites, AI chatbots, dashboards and video by 3VL Digital. Tap any one to scroll the real thing.",
+  "k": "Examples of our work",
+  "t": "See what we *built*",
+  "text": "Websites, AI chatbots, dashboards and video by 3VL Digital. Tap any example to open it.",
   "key": "Live means it is online and in use now. Demo means a working sample with a sample business and sample numbers.",
   "cats": [
    [
@@ -124,7 +124,7 @@
     "id": "kgr",
     "cat": "web",
     "n": "KGR Contracting",
-    "s": "Website and AI chatbot for a remodeling contractor",
+    "s": "for a remodeling contractor",
     "tag": "live",
     "url": "https://kgrcontracting.com/",
     "bar": "kgrcontracting.com",
@@ -135,13 +135,14 @@
     "big": "img/3vl-digital-w-kgr-b.webp",
     "phone": "img/3vl-digital-w-kgr-p.webp",
     "ptile": "img/3vl-digital-w-kgr-pt2.webp",
-    "mid": "img/3vl-digital-w-kgr-m2.webp"
+    "mid": "img/3vl-digital-w-kgr-m2.webp",
+    "b": "Website and AI chatbot"
    },
    {
     "id": "chris",
     "cat": "web",
     "n": "Chris Complete Landscaping",
-    "s": "Website for a Long Island landscaper",
+    "s": "for a landscaper",
     "tag": "live",
     "url": "https://chriscompletelandscaping.com/",
     "bar": "chriscompletelandscaping.com",
@@ -152,13 +153,14 @@
     "big": "img/3vl-digital-w-chris-b.webp",
     "phone": "img/3vl-digital-w-chris-p.webp",
     "ptile": "img/3vl-digital-w-chris-pt2.webp",
-    "mid": "img/3vl-digital-w-chris-m2.webp"
+    "mid": "img/3vl-digital-w-chris-m2.webp",
+    "b": "Website"
    },
    {
     "id": "plumb",
     "cat": "chat",
-    "n": "Plumb Bob for KGR",
-    "s": "AI chatbot that answers homeowners day and night",
+    "n": "Plumb Bob, KGR",
+    "s": "for a remodeling contractor",
     "tag": "live",
     "url": "https://kgrcontracting.com/",
     "bar": "kgrcontracting.com",
@@ -170,13 +172,14 @@
     "phone": "img/3vl-digital-w-plumb-p.webp",
     "ptile": "img/3vl-digital-w-plumb-pt2.webp",
     "chat": 1,
-    "mid": "img/3vl-digital-w-plumb-m2.webp"
+    "mid": "img/3vl-digital-w-plumb-m2.webp",
+    "b": "AI chatbot"
    },
    {
     "id": "dash",
     "cat": "dash",
     "n": "Contractor dashboard",
-    "s": "Jobs, crews, estimates and leads on one screen",
+    "s": "for a sample contractor",
     "tag": "demo",
     "url": "https://3vldigital.com/demo/contracting/",
     "bar": "Sample dashboard",
@@ -187,13 +190,14 @@
     "big": "img/3vl-digital-w-dash-b.webp",
     "phone": "img/3vl-digital-w-dash-p.webp",
     "ptile": "img/3vl-digital-w-dash-pt2.webp",
-    "mid": "img/3vl-digital-w-dash-m2.webp"
+    "mid": "img/3vl-digital-w-dash-m2.webp",
+    "b": "Dashboard"
    },
    {
     "id": "jm",
     "cat": "web",
     "n": "JM Management Solutions",
-    "s": "Website for a Long Island bookkeeper",
+    "s": "for a bookkeeper",
     "tag": "live",
     "url": "https://www.bookjohnm.com/",
     "bar": "bookjohnm.com",
@@ -204,13 +208,14 @@
     "big": "img/3vl-digital-w-jm-b.webp",
     "phone": "img/3vl-digital-w-jm-p.webp",
     "ptile": "img/3vl-digital-w-jm-pt2.webp",
-    "mid": "img/3vl-digital-w-jm-m2.webp"
+    "mid": "img/3vl-digital-w-jm-m2.webp",
+    "b": "Website"
    },
    {
     "id": "reel",
     "cat": "video",
-    "n": "KGR website launch reel",
-    "s": "Short social video from 3VL Digital's Facebook page",
+    "n": "KGR launch reel",
+    "s": "for a website launch",
     "tag": "video",
     "url": "https://www.facebook.com/3VLdigital/reels_tab",
     "bar": "",
@@ -219,13 +224,14 @@
     "cta": "See it on Facebook",
     "phone": "",
     "poster": "img/3vl-digital-w-reel.webp",
-    "clip": "img/3vl-digital-w-reel-v1.mp4"
+    "clip": "img/3vl-digital-w-reel-v1.mp4",
+    "b": "Video"
    },
    {
     "id": "lga",
     "cat": "web",
     "n": "LGA Marketing",
-    "s": "Website for a social media studio",
+    "s": "for a social media studio",
     "tag": "live",
     "url": "https://lgasocialmedia.com/",
     "bar": "lgasocialmedia.com",
@@ -236,13 +242,14 @@
     "big": "img/3vl-digital-w-lga-b.webp",
     "phone": "img/3vl-digital-w-lga-p.webp",
     "ptile": "img/3vl-digital-w-lga-pt2.webp",
-    "mid": "img/3vl-digital-w-lga-m2.webp"
+    "mid": "img/3vl-digital-w-lga-m2.webp",
+    "b": "Website"
    },
    {
     "id": "ridge",
     "cat": "chat",
-    "n": "Remodeler AI front desk",
-    "s": "A website and chatbot you can talk to right now",
+    "n": "Ridgeline Remodeling",
+    "s": "for a sample remodeler",
     "tag": "demo",
     "url": "https://3vldigital.com/demo/ridgeline/",
     "bar": "Sample website",
@@ -254,13 +261,14 @@
     "phone": "img/3vl-digital-w-ridge-p.webp",
     "ptile": "img/3vl-digital-w-ridge-pt2.webp",
     "chat": 1,
-    "mid": "img/3vl-digital-w-ridge-m2.webp"
+    "mid": "img/3vl-digital-w-ridge-m2.webp",
+    "b": "Website and AI chatbot"
    },
    {
     "id": "realtor",
     "cat": "dash",
     "n": "Realtor's Edge",
-    "s": "CRM and dashboard for real estate agents",
+    "s": "for a sample realtor",
     "tag": "demo",
     "url": "https://realtors-edge.vercel.app/",
     "bar": "Sample dashboard",
@@ -271,13 +279,14 @@
     "big": "img/3vl-digital-w-realtor-b.webp",
     "phone": "img/3vl-digital-w-realtor-p.webp",
     "ptile": "img/3vl-digital-w-realtor-pt2.webp",
-    "mid": "img/3vl-digital-w-realtor-m2.webp"
+    "mid": "img/3vl-digital-w-realtor-m2.webp",
+    "b": "Dashboard and CRM"
    },
    {
     "id": "culper",
     "cat": "chat",
     "n": "Captain Local",
-    "s": "The AI guide on Three Village Local, our own site",
+    "s": "for our own site",
     "tag": "live",
     "url": "https://www.threevillagelocal.com/",
     "bar": "threevillagelocal.com",
@@ -289,11 +298,12 @@
     "phone": "img/3vl-digital-w-culper-p2.webp",
     "ptile": "img/3vl-digital-w-culper-pt2.webp",
     "chat": 1,
-    "mid": "img/3vl-digital-w-culper-m2.webp"
+    "mid": "img/3vl-digital-w-culper-m2.webp",
+    "b": "AI chatbot"
    }
   ],
-  "js": "work2.js",
-  "css": "work2.css"
+  "js": "work3.js",
+  "css": "work3.css"
  },
  "goals": {
   "k": "Everything they do",
