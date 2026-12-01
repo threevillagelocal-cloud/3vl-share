@@ -29,8 +29,8 @@
   "h2m": "28px"
  },
  "hero": {
-  "img": "img/3vl-digital-banner-v2.webp",
-  "alt": "3VL Digital, website design and AI chatbots for small business on Long Island",
+  "img": "img/3vl-digital-banner-v4.webp",
+  "alt": "3VL Digital, AI chatbots, dashboards and AI search for small business on Long Island",
   "pos": "50% 50%",
   "banner": true,
   "sw": [
@@ -38,9 +38,9 @@
    1300,
    2400
   ],
-  "video": "img/3vl-digital-loop-v2.mp4",
-  "video_sm": "img/3vl-digital-phone-loop-v3.mp4",
-  "poster_sm": "img/3vl-digital-phone-hero.webp"
+  "video": "img/3vl-digital-loop-v5.mp4",
+  "video_sm": "img/3vl-digital-phone-loop-v5.mp4",
+  "poster_sm": "img/3vl-digital-phone-hero-v4.webp"
  },
  "logo": "img/3vl-digital-logo.png",
  "email": "hello@3vldigital.com",
@@ -532,8 +532,8 @@
     "alt": "LGA Marketing website by 3VL Digital on a laptop and a phone"
    },
    {
-    "s": "img/3vl-digital-p-ads-800.webp",
-    "b": "img/3vl-digital-p-ads-1600.webp",
+    "s": "img/3vl-digital-p-ads-v4-800.webp",
+    "b": "img/3vl-digital-p-ads-v4-1600.webp",
     "t": "Ads and share images",
     "alt": "3VL Digital banner ad and share image"
    }
