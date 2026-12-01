@@ -91,6 +91,8 @@ function render(d){
   /* optional full video with sound, loads only when played (d.video: {k,t,text,src,poster}) */
   if(d.video)h+='<section class="s up vid">'+K(d.video.k||'Watch')+H2(d.video.t||'See *'+(d.short||d.name)+'*')+(d.video.text?'<p class="lead">'+esc(d.video.text)+'</p>':'')+'<div class="vw"><video controls playsinline preload="none" poster="'+src(d.video.poster)+'" src="'+src(d.video.src)+'"></video></div></section>';
   if(d.awards)h+='<section class="s up awd">'+K(d.awards.k||'Award winning')+H2(d.awards.t||'Awards')+(d.awards.text?'<p class="lead">'+esc(d.awards.text)+'</p>':'')+'<div class="awr">'+d.awards.items.map(function(a){return '<img src="'+src(a.img)+'" alt="'+esc(a.alt)+'" loading="lazy" width="260" height="227">'}).join('')+'</div></section>';
+  /* 11/30/2026 optional work showcase (work.js + work.css, loaded only when d.work exists) */
+  if(d.work)h+='<section class="s up" id="pv3work"></section>';
   /* gallery */
   var G=d.gallery||[];
   if(G.length)h+='<section class="s up">'+K(d.gallery_k||'Take a look')+H2(d.gallery_t||'Inside *'+(d.short||d.name)+'*')+'<div class="rail">'+G.map(function(g,i){return '<div class="gi" role="button" tabindex="0" data-i="'+i+'"><img src="'+src(g.img)+'" loading="lazy" decoding="async" alt="'+esc(g.alt)+'"></div>'}).join('')+'</div></section>';
@@ -112,7 +114,7 @@ function render(d){
      '<a class="b b2" data-a="review" href="'+review+'">Review '+esc(d.first||d.short||'them')+' on 3VL</a></div></section>';
   /* final cta */
   var FN='';if(d.final)FN+='<section class="s fin up">'+K(d.final.k)+H2(d.final.t)+'<p class="lead">'+esc(d.final.text)+'</p><div class="row">'+
-     (tel?'<a class="b bg2" data-a="call" href="'+telH+'">Call '+telF+'</a>':'')+(tel2?'<a class="b b2" data-a="call2" href="'+telH2+'">Call '+telF2+'</a>':'')+'<a class="b b2" data-a="contact" href="'+esc(contact)+'"'+ext(contact)+'>'+esc(d.final.btn||'Contact')+'</a></div></section>';
+     (tel?'<a class="b bg2" data-a="call" href="'+telH+'">Call '+telF+'</a>':'')+(tel2?'<a class="b b2" data-a="call2" href="'+telH2+'">Call '+telF2+'</a>':'')+'<a class="b '+(d.cta_solid?'bg2':'b2')+'" data-a="contact" href="'+esc(contact)+'"'+ext(contact)+'>'+esc(d.final.btn||'Contact')+'</a></div></section>';
   /* 11/5/2026 final_first:true swaps the final call-to-action and the reviews band (owner, Green Machine 931) */
   if(d.final_first)h+=FN;else h+=RV;
   /* faq */
@@ -141,13 +143,15 @@ function render(d){
      hero on top of the phone copy, and every lazy gallery/feed/logo photo at once. Marked as done, it leaves ours alone (10/24/2026). */
   function bdSkip(el){[].forEach.call(el.querySelectorAll('img'),function(i){i.setAttribute('data-processed','true')})}
   bdSkip(box);
-  col.insertBefore(box,col.firstChild);document.documentElement.classList.add('pv3-on','pv2-on');/* pv2-on here, not earlier: the old layout keeps its space until now, so the right column never jumps (10/24/2026) */
+  col.insertBefore(box,col.firstChild);
+  if(d.work){var wl=document.createElement('link');wl.rel='stylesheet';wl.href=BASE+'work.css';document.head.appendChild(wl);var wj=document.createElement('script');wj.src=BASE+'work.js';wj.onload=function(){window.pv3work(d,src,esc,track)};document.head.appendChild(wj)}
+  document.documentElement.classList.add('pv3-on','pv2-on');/* pv2-on here, not earlier: the old layout keeps its space until now, so the right column never jumps (10/24/2026) */
   /* sidebar */
   var side=document.querySelector('.member_profile .sidebar-section');
   if(side){var sd=document.createElement('div');sd.id='pv3s';if(d.m2)sd.className='m2';sd.style.cssText=css;
     sd.innerHTML='<div class="c"><div class="who"><img'+(d.headshot?'':' class="lg"')+' src="'+src(d.headshot||d.logo)+'" alt=""><div><b>'+esc(d.side_name||d.short||d.name)+'</b><span>'+esc(d.side_sub||d.category||'')+'</span></div></div>'+
       (tel?'<a class="b b1" data-a="call" href="'+telH+'">Call '+telF+'</a>':'')+(tel2?'<a class="b b2" data-a="call2" href="'+telH2+'">Office '+telF2+'</a>':'')+
-      '<a class="b b2" data-a="contact" href="'+esc(contact)+'"'+ext(contact)+'>'+esc(d.side_contact||'Contact')+'</a>'+
+      '<a class="b '+(d.cta_solid?'b1':'b2')+'" data-a="contact" href="'+esc(contact)+'"'+ext(contact)+'>'+esc(d.side_contact||'Contact')+'</a>'+
       (d.side_extra?'<a class="b b2" data-a="'+esc(d.side_extra.a||'extra')+'" href="'+esc(d.side_extra.u)+'"'+ext(d.side_extra.u)+'>'+esc(d.side_extra.t)+'</a>':'')+'</div>'+
       '<div class="c"><h4>'+esc(d.address_label||'Find them')+'</h4>'+
       (d.address?'<div class="li">'+ic('map')+'<a data-a="directions" href="'+dir+'" target="_blank" rel="noopener">'+esc(d.address)+'</a></div>':'')+
