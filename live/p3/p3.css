@@ -670,4 +670,5 @@ html:not(.md-ready) .container:has(.dashboard_home_title)>.member_sidebar,html:n
 /* Login page v2 GO-LIVE no-flash (11/16): uncomment together with LG2_ON=true in p3.js. Hides BD login box + old hero until p3.js builds the new page (html.lg2-ready); 2.5 s fallback. LIVE since 11/16. */
 @keyframes lgRv{to{visibility:visible}}
 html:not(.lg2-ready) .member-login-page-container,html:not(.lg2-ready) #tvllogin,html:not(.lg2-ready) .hero_section_container:has(~ * .member-login-page-container){visibility:hidden;animation:lgRv 0s 2.5s forwards}
-
+/* 12/1/2026 profile contact form: these two menus were cut in half on iPhone (38px was too short for the text) */
+select[name=lead_preferred_day],select[name=lead_preferred_time]{height:48px!important}
