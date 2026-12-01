@@ -6,7 +6,7 @@
  "short": "3VL Digital",
  "first": "3VL Digital",
  "brand": "3VL Digital",
- "cta_solid": true,
+ "cta_solid": false,
  "category": "Web Design",
  "kicker": "AI for small business · Long Island",
  "sub": "Websites · AI chatbots · Dashboards · Part of Three Village Local",
@@ -39,7 +39,8 @@
    2400
   ],
   "video": "img/3vl-digital-loop-v2.mp4",
-  "video_sm": "img/3vl-digital-loop-sm-v2.mp4"
+  "video_sm": "img/3vl-digital-phone-loop-v3.mp4",
+  "poster_sm": "img/3vl-digital-phone-hero.webp"
  },
  "logo": "img/3vl-digital-logo.png",
  "email": "hello@3vldigital.com",
@@ -54,11 +55,17 @@
  },
  "actions": [
   {
-   "t": "Book a call",
-   "i": "cal",
-   "u": "https://3vldigital.com/book",
-   "a": "contact",
+   "t": "Call",
+   "i": "call",
+   "u": "tel:+16313642552",
+   "a": "call",
    "pri": 1
+  },
+  {
+   "t": "Text",
+   "i": "msg",
+   "u": "sms:+16313642552",
+   "a": "text"
   },
   {
    "t": "Email",
@@ -67,16 +74,10 @@
    "a": "email"
   },
   {
-   "t": "Website",
-   "i": "web",
-   "u": "https://3vldigital.com/",
-   "a": "website"
-  },
-  {
-   "t": "Try their AI",
-   "i": "msg",
-   "u": "https://3vldigital.com/chatbots#video",
-   "a": "demo"
+   "t": "Book a call",
+   "i": "cal",
+   "u": "https://3vldigital.com/book",
+   "a": "contact"
   }
  ],
  "ticker": [
@@ -130,10 +131,11 @@
     "alt": "KGR Contracting remodeling website design by 3VL Digital",
     "c": "#1d6b46",
     "cta": "Visit the site",
-    "tile": "img/3vl-digital-w-kgr-t.webp",
+    "tile": "img/3vl-digital-w-kgr-t2.webp",
     "big": "img/3vl-digital-w-kgr-b.webp",
     "phone": "img/3vl-digital-w-kgr-p.webp",
-    "ptile": "img/3vl-digital-w-kgr-pt.webp"
+    "ptile": "img/3vl-digital-w-kgr-pt2.webp",
+    "mid": "img/3vl-digital-w-kgr-m2.webp"
    },
    {
     "id": "chris",
@@ -146,10 +148,11 @@
     "alt": "Landscaping website design for Chris Complete Landscaping by 3VL Digital",
     "c": "#3f8f2a",
     "cta": "Visit the site",
-    "tile": "img/3vl-digital-w-chris-t.webp",
+    "tile": "img/3vl-digital-w-chris-t2.webp",
     "big": "img/3vl-digital-w-chris-b.webp",
     "phone": "img/3vl-digital-w-chris-p.webp",
-    "ptile": "img/3vl-digital-w-chris-pt.webp"
+    "ptile": "img/3vl-digital-w-chris-pt2.webp",
+    "mid": "img/3vl-digital-w-chris-m2.webp"
    },
    {
     "id": "plumb",
@@ -162,11 +165,12 @@
     "alt": "Plumb Bob, the AI chatbot on the KGR Contracting website, by 3VL Digital",
     "c": "#b8860b",
     "cta": "Visit the site",
-    "tile": "img/3vl-digital-w-plumb-t.webp",
+    "tile": "img/3vl-digital-w-plumb-t2.webp",
     "big": "img/3vl-digital-w-plumb-b.webp",
     "phone": "img/3vl-digital-w-plumb-p.webp",
-    "ptile": "img/3vl-digital-w-plumb-pt.webp",
-    "chat": 1
+    "ptile": "img/3vl-digital-w-plumb-pt2.webp",
+    "chat": 1,
+    "mid": "img/3vl-digital-w-plumb-m2.webp"
    },
    {
     "id": "dash",
@@ -179,10 +183,11 @@
     "alt": "Sample contractor dashboard and CRM by 3VL Digital with made-up data",
     "c": "#1b63d6",
     "cta": "Open the demo",
-    "tile": "img/3vl-digital-w-dash-t.webp",
+    "tile": "img/3vl-digital-w-dash-t2.webp",
     "big": "img/3vl-digital-w-dash-b.webp",
     "phone": "img/3vl-digital-w-dash-p.webp",
-    "ptile": "img/3vl-digital-w-dash-pt.webp"
+    "ptile": "img/3vl-digital-w-dash-pt2.webp",
+    "mid": "img/3vl-digital-w-dash-m2.webp"
    },
    {
     "id": "jm",
@@ -195,10 +200,11 @@
     "alt": "Bookkeeping website design for JM Management Solutions by 3VL Digital",
     "c": "#8a6b1e",
     "cta": "Visit the site",
-    "tile": "img/3vl-digital-w-jm-t.webp",
+    "tile": "img/3vl-digital-w-jm-t2.webp",
     "big": "img/3vl-digital-w-jm-b.webp",
     "phone": "img/3vl-digital-w-jm-p.webp",
-    "ptile": "img/3vl-digital-w-jm-pt.webp"
+    "ptile": "img/3vl-digital-w-jm-pt2.webp",
+    "mid": "img/3vl-digital-w-jm-m2.webp"
    },
    {
     "id": "reel",
@@ -226,10 +232,11 @@
     "alt": "LGA Marketing website design by 3VL Digital",
     "c": "#55703f",
     "cta": "Visit the site",
-    "tile": "img/3vl-digital-w-lga-t.webp",
+    "tile": "img/3vl-digital-w-lga-t2.webp",
     "big": "img/3vl-digital-w-lga-b.webp",
     "phone": "img/3vl-digital-w-lga-p.webp",
-    "ptile": "img/3vl-digital-w-lga-pt.webp"
+    "ptile": "img/3vl-digital-w-lga-pt2.webp",
+    "mid": "img/3vl-digital-w-lga-m2.webp"
    },
    {
     "id": "ridge",
@@ -242,11 +249,12 @@
     "alt": "Sample remodeler website with an AI front desk chatbot by 3VL Digital",
     "c": "#7a4a1c",
     "cta": "Open the demo",
-    "tile": "img/3vl-digital-w-ridge-t.webp",
+    "tile": "img/3vl-digital-w-ridge-t2.webp",
     "big": "img/3vl-digital-w-ridge-b.webp",
     "phone": "img/3vl-digital-w-ridge-p.webp",
-    "ptile": "img/3vl-digital-w-ridge-pt.webp",
-    "chat": 1
+    "ptile": "img/3vl-digital-w-ridge-pt2.webp",
+    "chat": 1,
+    "mid": "img/3vl-digital-w-ridge-m2.webp"
    },
    {
     "id": "realtor",
@@ -259,10 +267,11 @@
     "alt": "Sample real estate agent CRM dashboard by 3VL Digital with made-up data",
     "c": "#1a4f9c",
     "cta": "Open the demo",
-    "tile": "img/3vl-digital-w-realtor-t.webp",
+    "tile": "img/3vl-digital-w-realtor-t2.webp",
     "big": "img/3vl-digital-w-realtor-b.webp",
     "phone": "img/3vl-digital-w-realtor-p.webp",
-    "ptile": "img/3vl-digital-w-realtor-pt.webp"
+    "ptile": "img/3vl-digital-w-realtor-pt2.webp",
+    "mid": "img/3vl-digital-w-realtor-m2.webp"
    },
    {
     "id": "culper",
@@ -275,13 +284,16 @@
     "alt": "Captain Local, the AI guide chatbot on Three Village Local",
     "c": "#1d5fd1",
     "cta": "Visit the site",
-    "tile": "img/3vl-digital-w-culper-t.webp",
+    "tile": "img/3vl-digital-w-culper-t2.webp",
     "big": "img/3vl-digital-w-culper-b.webp",
-    "phone": "img/3vl-digital-w-culper-p.webp",
-    "ptile": "img/3vl-digital-w-culper-pt.webp",
-    "chat": 1
+    "phone": "img/3vl-digital-w-culper-p2.webp",
+    "ptile": "img/3vl-digital-w-culper-pt2.webp",
+    "chat": 1,
+    "mid": "img/3vl-digital-w-culper-m2.webp"
    }
-  ]
+  ],
+  "js": "work2.js",
+  "css": "work2.css"
  },
  "goals": {
   "k": "Everything they do",
@@ -410,7 +422,7 @@
   ],
   [
    "How do I get a quote?",
-   "Book a free 15-minute call or email hello@3vldigital.com. Every project is quoted to fit the business."
+   "Call or text (631) 364-2552, email hello@3vldigital.com, or book a free 15-minute call. Every project is quoted to fit the business."
   ]
  ],
  "final": {
@@ -426,9 +438,9 @@
  "side_sub": "Websites, chatbots, dashboards",
  "side_contact": "Book a free call",
  "side_extra": {
-  "t": "Try a live demo",
-  "u": "https://3vldigital.com/demo/contracting/",
-  "a": "demo"
+  "t": "Text (631) 364-2552",
+  "u": "sms:+16313642552",
+  "a": "text"
  },
  "sticky_contact": "Book a call",
  "sticky_extra": {
@@ -444,5 +456,87 @@
  },
  "compliance": "3VL Digital is a service of Three Village Local, Long Island, New York. Websites marked Live were built by 3VL Digital. Items marked Demo use made-up businesses and data.",
  "m2": true,
- "final_first": true
+ "final_first": true,
+ "phone": "16313642552",
+ "phone_label": "Call us",
+ "text_phone": "6313642552",
+ "text_label": "Text us",
+ "sticky": [
+  {
+   "t": "Call",
+   "u": "tel:+16313642552",
+   "a": "call",
+   "p": 1
+  },
+  {
+   "t": "Text",
+   "u": "sms:+16313642552",
+   "a": "text"
+  },
+  {
+   "t": "Email",
+   "u": "mailto:hello@3vldigital.com",
+   "a": "email"
+  }
+ ],
+ "photos": {
+  "k": "Photos",
+  "t": "Our work, *up close*",
+  "items": [
+   {
+    "s": "img/3vl-digital-p-kgr-800.webp",
+    "b": "img/3vl-digital-p-kgr-1600.webp",
+    "t": "KGR Contracting website (live)",
+    "alt": "KGR Contracting website by 3VL Digital on a laptop and a phone"
+   },
+   {
+    "s": "img/3vl-digital-p-chris-800.webp",
+    "b": "img/3vl-digital-p-chris-1600.webp",
+    "t": "Chris Complete Landscaping website (live)",
+    "alt": "Chris Complete Landscaping website by 3VL Digital on a laptop and a phone"
+   },
+   {
+    "s": "img/3vl-digital-p-chat-800.webp",
+    "b": "img/3vl-digital-p-chat-1600.webp",
+    "t": "AI chatbots (live)",
+    "alt": "Captain Local and Plumb Bob, live AI chatbots by 3VL Digital, on two phones"
+   },
+   {
+    "s": "img/3vl-digital-p-dash-800.webp",
+    "b": "img/3vl-digital-p-dash-1600.webp",
+    "t": "Contractor dashboard (demo)",
+    "alt": "Sample contractor dashboard by 3VL Digital on a laptop and a phone"
+   },
+   {
+    "s": "img/3vl-digital-p-jm-800.webp",
+    "b": "img/3vl-digital-p-jm-1600.webp",
+    "t": "JM Management Solutions website (live)",
+    "alt": "JM Management Solutions website by 3VL Digital on a laptop and a phone"
+   },
+   {
+    "s": "img/3vl-digital-p-video-800.webp",
+    "b": "img/3vl-digital-p-video-1600.webp",
+    "t": "Website launch reel (video)",
+    "alt": "Still from the KGR Contracting website launch reel by 3VL Digital"
+   },
+   {
+    "s": "img/3vl-digital-p-realtor-800.webp",
+    "b": "img/3vl-digital-p-realtor-1600.webp",
+    "t": "Realtor's Edge CRM (demo)",
+    "alt": "Sample real estate CRM dashboard by 3VL Digital on a laptop and a phone"
+   },
+   {
+    "s": "img/3vl-digital-p-lga-800.webp",
+    "b": "img/3vl-digital-p-lga-1600.webp",
+    "t": "LGA Marketing website (live)",
+    "alt": "LGA Marketing website by 3VL Digital on a laptop and a phone"
+   },
+   {
+    "s": "img/3vl-digital-p-ads-800.webp",
+    "b": "img/3vl-digital-p-ads-1600.webp",
+    "t": "Ads and share images",
+    "alt": "3VL Digital banner ad and share image"
+   }
+  ]
+ }
 }

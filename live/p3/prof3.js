@@ -44,7 +44,7 @@ function render(d){
   /* optional muted looping hero video (hero.video, phone copy hero.video_sm); the photo is the poster and the fallback (11/12/2026) */
   var hv=d.hero.video&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   var hst='object-position:'+(d.hero.pos||'50% 50%')+(d.hero.ar?';aspect-ratio:'+d.hero.ar:'');
-  h+='<section class="h'+(d.hero.banner?' bn':'')+'">'+(hv?'<video class="bg" autoplay muted loop playsinline preload="auto" poster="'+src(d.hero.img)+'" src="'+src(innerWidth<700&&d.hero.video_sm?d.hero.video_sm:d.hero.video)+'" aria-label="'+esc(d.hero.alt)+'" style="'+hst+'"></video>':'<img class="bg"'+(hs?' sizes="(max-width:991px) 100vw, 1000px" srcset="'+hs+'"':'')+' src="'+src(d.hero.img)+'" alt="'+esc(d.hero.alt)+'" style="'+hst+'" fetchpriority="high">')+
+  h+='<section class="h'+(d.hero.banner?' bn':'')+'">'+(hv?'<video class="bg" autoplay muted loop playsinline preload="auto" poster="'+src(innerWidth<700&&d.hero.poster_sm?d.hero.poster_sm:d.hero.img)+'" src="'+src(innerWidth<700&&d.hero.video_sm?d.hero.video_sm:d.hero.video)+'" aria-label="'+esc(d.hero.alt)+'" style="'+hst+'"></video>':'<img class="bg"'+(hs?' sizes="(max-width:991px) 100vw, 1000px" srcset="'+hs+'"':'')+' src="'+src(d.hero.img)+'" alt="'+esc(d.hero.alt)+'" style="'+hst+'" fetchpriority="high">')+
      '<div class="top"><span class="tier'+(d.tier==='vip'?'':' feat')+'">'+(d.tier==='vip'?'&#9733; VIP MEMBER':'FEATURED')+'</span>'+
      (d.verified!==false?'<span class="pill"><svg viewBox="0 0 24 24"><path d="M12 1l3 2.4 3.8-.3.9 3.7 3.3 2-1.5 3.5 1.5 3.5-3.3 2-.9 3.7-3.8-.3L12 23l-3-2.4-3.8.3-.9-3.7-3.3-2L2.5 12 1 8.5l3.3-2 .9-3.7 3.8.3z"/><path d="M7.5 12.5l3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</span>':'')+
      (st?'<span class="pill open'+(st.on?' on':'')+'"><i></i>'+esc(st.txt)+'</span>':'')+
@@ -75,6 +75,8 @@ function render(d){
   if(d.address)C+='<a data-a="directions" href="'+dir+'" target="_blank" rel="noopener">'+ic('map')+'<span><small>'+esc(d.address_label||'Address')+'</small>'+esc(d.address)+'</span></a>';
   if(d.contact_cta)C+='<a class="inq" data-a="contact" href="'+esc(contact)+'"'+ext(contact)+'><span><small>'+esc(d.contact_cta.k)+'</small>'+esc(d.contact_cta.t)+' &rarr;</span></a>';
   if(C)h+='<div class="cs up">'+C+'</div>';
+  /* optional work showcase, right under the contact rows (files named in d.work.js / d.work.css, loaded only when d.work exists) */
+  if(d.work)h+='<section class="s up" id="pv3work"></section>';
   if(d.ticker)h+='<div class="tk up"><div class="tr">'+(function(x){return x+x.replace(/<span>/g,'<span class="dup">')})(d.ticker.map(function(t){return '<span>'+esc(t)+'</span>'}).join(''))+'</div></div>';
   /* 11/7/2026 owner: member's Smart Publisher article as an article-preview callout near the top. "news":[{title,url,dek,img,date,k}]
      ("news_preview" shows only with ?newsprev=1 so it can be checked before the article is live) */
@@ -91,8 +93,6 @@ function render(d){
   /* optional full video with sound, loads only when played (d.video: {k,t,text,src,poster}) */
   if(d.video)h+='<section class="s up vid">'+K(d.video.k||'Watch')+H2(d.video.t||'See *'+(d.short||d.name)+'*')+(d.video.text?'<p class="lead">'+esc(d.video.text)+'</p>':'')+'<div class="vw"><video controls playsinline preload="none" poster="'+src(d.video.poster)+'" src="'+src(d.video.src)+'"></video></div></section>';
   if(d.awards)h+='<section class="s up awd">'+K(d.awards.k||'Award winning')+H2(d.awards.t||'Awards')+(d.awards.text?'<p class="lead">'+esc(d.awards.text)+'</p>':'')+'<div class="awr">'+d.awards.items.map(function(a){return '<img src="'+src(a.img)+'" alt="'+esc(a.alt)+'" loading="lazy" width="260" height="227">'}).join('')+'</div></section>';
-  /* 11/30/2026 optional work showcase (work.js + work.css, loaded only when d.work exists) */
-  if(d.work)h+='<section class="s up" id="pv3work"></section>';
   /* gallery */
   var G=d.gallery||[];
   if(G.length)h+='<section class="s up">'+K(d.gallery_k||'Take a look')+H2(d.gallery_t||'Inside *'+(d.short||d.name)+'*')+'<div class="rail">'+G.map(function(g,i){return '<div class="gi" role="button" tabindex="0" data-i="'+i+'"><img src="'+src(g.img)+'" loading="lazy" decoding="async" alt="'+esc(g.alt)+'"></div>'}).join('')+'</div></section>';
@@ -144,7 +144,7 @@ function render(d){
   function bdSkip(el){[].forEach.call(el.querySelectorAll('img'),function(i){i.setAttribute('data-processed','true')})}
   bdSkip(box);
   col.insertBefore(box,col.firstChild);
-  if(d.work){var wl=document.createElement('link');wl.rel='stylesheet';wl.href=BASE+'work.css';document.head.appendChild(wl);var wj=document.createElement('script');wj.src=BASE+'work.js';wj.onload=function(){window.pv3work(d,src,esc,track)};document.head.appendChild(wj)}
+  if(d.work){var wl=document.createElement('link');wl.rel='stylesheet';wl.href=BASE+(d.work.css||'work.css');document.head.appendChild(wl);var wj=document.createElement('script');wj.src=BASE+(d.work.js||'work.js');wj.onload=function(){window.pv3work(d,src,esc,track)};document.head.appendChild(wj)}
   document.documentElement.classList.add('pv3-on','pv2-on');/* pv2-on here, not earlier: the old layout keeps its space until now, so the right column never jumps (10/24/2026) */
   /* sidebar */
   var side=document.querySelector('.member_profile .sidebar-section');
