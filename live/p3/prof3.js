@@ -3,7 +3,7 @@
 (function(){
 if(window.__pv3)return;window.__pv3=1;
 var col=document.querySelector('.member_profile>.col-md-9');if(!col)return;
-var ud=document.querySelector('.member-profile-header .userData'),uid=ud?ud.getAttribute('data-userid'):'';if(!uid)return;
+var ud=document.querySelector('.member-profile-header .userData'),uid=ud?ud.getAttribute('data-userid'):(window.__pvUid||'')+'';/* signed-in viewers: prof.js passes the id (12/1/2026) */if(!uid)return;
 var me=document.currentScript||document.querySelector('script[src*="prof3.js"]');
 var BASE=me?me.src.replace(/prof3\.js.*$/,''):'https://files.threevillagelocal.com/share/live/p3/';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
