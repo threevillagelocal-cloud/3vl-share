@@ -3,7 +3,7 @@
    To go live: set HOLD=false and add <script src="https://threevillagelocal-cloud.github.io/3vl-share/live/app/winterpop.js" defer></script> to widget 13 (HQ step).
    Shows only inside the 3VL mobile app, once a day, after 20s or the 2nd page. Skips the guide itself, dashboards and forms. Auto-stops after END. */
 (function(){
-var HOLD=true, END='2027-04-01';
+var HOLD=false, END='2027-04-01';
 var Q=location.search, prev=Q.indexOf('winterpop=1')>-1;
 if(HOLD&&!prev)return;
 var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua),android=/Android/.test(ua);
@@ -16,7 +16,7 @@ if(!prev){try{var d=localStorage.getItem('tvlWinterPop');if(d===new Date().toISO
 var B='https://threevillagelocal-cloud.github.io/3vl-share/winter',PDF=B+'/dl/3VL-Winter-Emergency-Contacts.pdf',PNG=B+'/dl/3VL-Winter-Emergency-Contacts-Phone.png',GUIDE='https://www.threevillagelocal.com/emergencyservices?utm_source=app&utm_medium=popup&utm_campaign=winter_edition';
 function ga(n,o){try{gtag('event',n,o||{})}catch(e){}}
 var N=[['911','Emergency','tel:911',1],['1-800-490-0075','Power outage or downed wire (PSEG LI)','tel:18004900075'],['1-800-490-0045','Gas leak (National Grid)','tel:18004900045'],['631-451-9200','Tree down on a town road','tel:6314519200'],['631-854-8600','Police, not an emergency','tel:6318548600']];
-var css='#tvl-wp,#tvl-wq{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,20,47,.72);font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}'
+var css='#tvl-wp,#tvl-wq{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,20,47,.72);font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}'
 +'#tvl-wp .c,#tvl-wq .c{position:relative;width:100%;max-width:400px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);color:#0b2a55}'
 +'#tvl-wp .ph{height:170px;background:#0b2a55 url('+B+'/ph-plow.jpg) 70% 50%/cover;border-radius:22px 22px 0 0;position:relative}'
 +'#tvl-wp .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,22,52,.85),rgba(7,22,52,0) 70%);border-radius:inherit}'
