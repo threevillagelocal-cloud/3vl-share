@@ -88,6 +88,9 @@ function search(qraw,max){var q=norm(qraw);if(q.length<2||!data)return [];
   if(out.some(function(x){return !x.weak}))out=out.filter(function(x){return !x.weak});
   out.sort(function(a,b){return b.s-a.s||(TIER[b.r.m.p]||0)-(TIER[a.r.m.p]||0)||(b.r.m.l?1:0)-(a.r.m.l?1:0)||a.r.m.n.localeCompare(b.r.m.n)});
   if(out.length){var top=out[0].s;out=out.filter(function(x){return x.s>=top*.3})}   /* drop the long tail of faint matches */
+  /* owner 12/12/2026: "3vl digital is always first when there are other vips in the search" = when 3VL Digital (951) matches next to
+     other VIPs, it goes to the top. Only when it already matched (never added to unrelated searches). Real estate keeps O'Dwyer-Brainard first. */
+  (function(){var di=-1,ov=false;out.forEach(function(x,i){if(String(x.r.m.id)==='951')di=i;else if(x.r.m.p==='vip')ov=true});if(di>0&&ov)out.unshift(out.splice(di,1)[0])})();
   /* owner 10/24/2026: real estate searches show The O'Dwyer-Brainard Team (112) first, above all other VIPs */
   if(/(^| )(real ?estate|realtors?|realty|real estate agents?|homes? for sale|houses? for sale|sell(ing)? (my|a) (home|house)|buy(ing)? (a )?(home|house))( |$)/.test(' '+q+' ')){
     var pi=-1;out.forEach(function(x,i){if(String(x.r.m.id)==='112')pi=i});
