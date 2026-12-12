@@ -70,6 +70,28 @@ function score(r,q,words){var s=0,sh=q.length<=3;
   return s}
 /* whole phrases that mean one thing; swapped in before the words are looked at */
 var PHRASE=[['air conditioning','hvac'],['air conditioner','hvac'],['central air','hvac'],['hot water','water heater'],['dry cleaners','drycleaner'],['dry cleaner','drycleaner'],['dry cleaning','drycleaner'],['eye doctor','optometrist'],['eye exam','optometrist'],['real estate agent','realtor'],['oil change','oil change auto'],['moving company','movers'],['moving','movers']];
+/* [whole search, kind of business it means, never these, add every business of that kind] (12/12/2026) */
+var INTENT=[
+ [/^(bar|bars|pub|pubs|tavern|nightlife|cocktails?|drinks|happy hour|brewery|breweries)$/,/\b(bars|pub|brewery|brewing|tavern|cocktails?|kava)\b/i,/noodle bar|sushi bar|hair|salon/i,1],
+ [/^(doctor|doctors|physician|physicians|primary care|family doctor|medical)$/,/^Doctors & Medical Services/,/dentist|orthodont|prosthodont|psycholog|mental health|optometr|chiropract|physical therapy|anger|billing|practice management/i,1],
+ [/^(urgent care|walk in clinic|emergency room|er)$/,/^Doctors & Medical Services/,/dentist|orthodont|psycholog|optometr|chiropract|physical therapy|anger/i,0],
+ [/^(tire|tires|tire shop|flat tire|new tires)$/,/^Automotive.*(repair|tire|inspection|oil)/i,/glass|body|detailing|towing/i,1],
+ [/^(bank|banks|banking|credit union|loan|loans|business loan|business loans)$/,/bank|lending|loans?\b|credit union/i,/food bank|mortgage|home loan/i,0],
+ [/^(library|libraries)$/,/librar/i,0,0],
+ [/^(church|churches|temple|synagogue|worship|mosque)$/,/church|relig|worship|temple|synagog|mosque|parish/i,/preschool/i,0],
+ [/^(tailor|tailors|alterations?|seamstress|hemming)$/,/\b(tailor|tailors|tailoring|alterations?|seamstress|laundry|dry clean)\b/i,0,0],
+ [/^(dog walker|dog walkers|dog walking|pet sitter|pet sitters|pet sitting|dog sitter|cat sitter)$/,/^Pet Services/,0,0],
+ [/^(it|it services|it support|tech support|computer repair|computer help|network|wifi)$/,/^Technology & IT/,0,0],
+ [/^(car insurance|auto insurance|home insurance|homeowners insurance|life insurance|business insurance|health insurance)$/,/insurance agents|^Insurance/i,0,1],
+ [/^(house cleaning|home cleaning|cleaning service|cleaning services|cleaners|maid|maids|maid service|cleaning lady|office cleaning|commercial cleaning)$/,/home cleaning|carpet cleaning|janitorial|cleaning service/i,0,1],
+ [/^(daycare|day care|child care|childcare)$/,/^Education.*(preschool|early childhood|day ?care)/i,0,1],
+ [/^(painter|painters|house painter|house painting|painting contractor)$/,/^(Contractors|Home Services)/,0,0],
+ [/^(cake|cakes|cupcakes?|birthday cake|wedding cake|desserts?)$/,/bakery|dessert|ice cream|pastr|cake|candy|chocolat|crepe/i,0,0],
+ [/^(ai|a i|artificial intelligence|chatbots?|ai chatbot)$/,/^(Technology & IT|Professional Services|Marketing)/,0,0],
+ [/^(printing|printer|print shop|prints)$/,/signage|graphics|print/i,0,0],
+ [/^(kids party|kids parties|birthday party|birthday parties|party place)$/,/^(Events|Arts|Sports)/,0,0],
+ [/^(delivery|takeout|take out|food delivery)$/,/^(Restaurant|Farmstand)/,0,0]
+];
 function search(qraw,max){var q=norm(qraw);if(q.length<2||!data)return [];
   PHRASE.forEach(function(p){if((' '+q+' ').indexOf(' '+p[0]+' ')>-1)q=(' '+q+' ').replace(' '+p[0]+' ',' '+p[1]+' ').trim()});
   var words=q.split(' ').filter(function(w){return w&&w!=='&'&&!STOP[w]});if(!words.length)words=[q];
@@ -85,9 +107,20 @@ function search(qraw,max){var q=norm(qraw);if(q.length<2||!data)return [];
                "appliance repair" does not list every auto repair shop and "dry cleaning" does not list every cleaner */
       var N=data.length,idf=words.map(function(w,i){var df=0;out.forEach(function(x){if(x.hit[i])df++});return Math.log((N+1)/(df+1))}),tot=idf.reduce(function(a,b){return a+b},0)||1;
       out=out.filter(function(x){var g=0;x.hit.forEach(function(h,i){if(h)g+=idf[i]});return g/tot>=.6})}}
+  /* owner 12/12/2026: "use the correct keywords and not just a random word from a listing. we need this to be smart."
+     INTENT = what kind of business a common search means. When the whole search is one of these, only businesses of that kind stay
+     ("bar" = bars, not noodle bars; "tires" never lists a bike shop; "bank" never lists a food bank). add:1 = also list every business
+     of that kind even when its keywords miss the word ("doctor" -> the doctors). Test string = category | specialties | name. */
+  var it=null;for(var ii=0;ii<INTENT.length&&!it;ii++)if(INTENT[ii][0].test(q))it=INTENT[ii];
+  if(it){var fit=function(m){var t=(m.c||'')+' | '+(m.s||[]).join(' | ')+' | '+(m.n||'');return it[1].test(t)&&!(it[2]&&it[2].test(t))};
+    out=out.filter(function(x){return fit(x.r.m)});
+    var fitS=function(m){var t=(m.s||[]).join(' | ');return it[1].test(t)&&!(it[2]&&it[2].test(t))};   /* its own specialty says so: above name-only fits */
+    out.forEach(function(x){x.weak=false;x.s=Math.max(x.s,100)+(fitS(x.r.m)?60:0)});
+    if(it[3]){var seen={};out.forEach(function(x){seen[x.r.m.id]=1});
+      data.forEach(function(r){if(!seen[r.m.id]&&fit(r.m))out.push({r:r,s:90+(fitS(r.m)?60:0)+(TIER[r.m.p]||0)*5,all:true,weak:false,hit:[],cat:true,grp:true})})}}
   if(out.some(function(x){return !x.weak}))out=out.filter(function(x){return !x.weak});
   out.sort(function(a,b){return b.s-a.s||(TIER[b.r.m.p]||0)-(TIER[a.r.m.p]||0)||(b.r.m.l?1:0)-(a.r.m.l?1:0)||a.r.m.n.localeCompare(b.r.m.n)});
-  if(out.length){var top=out[0].s;out=out.filter(function(x){return x.s>=top*.3})}   /* drop the long tail of faint matches */
+  if(out.length&&!it){var top=out[0].s;out=out.filter(function(x){return x.s>=top*.3})}   /* (an INTENT list is already only the right kind of business) */   /* drop the long tail of faint matches */
   /* owner 12/12/2026: "3vl digital is always first when there are other vips in the search" = when 3VL Digital (951) matches next to
      other VIPs, it goes to the top. Only when it already matched (never added to unrelated searches). Real estate keeps O'Dwyer-Brainard first. */
   (function(){var di=-1,ov=false;out.forEach(function(x,i){if(String(x.r.m.id)==='951')di=i;else if(x.r.m.p==='vip')ov=true});if(di>0&&ov)out.unshift(out.splice(di,1)[0])})();
