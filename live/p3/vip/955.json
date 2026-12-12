@@ -1,0 +1,266 @@
+{
+ "uid": "955",
+ "layout": "v3",
+ "tier": "vip",
+ "name": "Executive Digital Group",
+ "short": "Executive Digital Group",
+ "first": "EDG",
+ "brand": "Executive Digital Group",
+ "category": "IT Support & Cybersecurity",
+ "kicker": "Women-owned · South Setauket",
+ "sub": "Managed IT · Cybersecurity · Forensics & Investigations",
+ "pills": [
+  "Licensed investigative agency (FL)",
+  "Every matter confidential"
+ ],
+ "theme": {
+  "navy": "#071A33",
+  "navy2": "#0B2545",
+  "blue": "#C8102E",
+  "sky": "#EEF3F9",
+  "gold": "#00AEEF",
+  "fonts": "https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap",
+  "bf": "Inter, 'Radio Canada', system-ui, sans-serif"
+ },
+ "hero": {
+  "img": "img/edg-banner.webp",
+  "alt": "Executive Digital Group: managed IT, cybersecurity and forensics in South Setauket",
+  "pos": "50% 50%",
+  "banner": true,
+  "sw": [
+   900,
+   1300,
+   2400
+  ]
+ },
+ "logo": "img/edg-logo.png",
+ "logo_wide": true,
+ "phone": "16319824632",
+ "phone_label": "Call the office",
+ "address": "3771 Nesconset Highway, Suite 101A, South Setauket, NY 11720",
+ "address_label": "Find them",
+ "maps": "Executive Digital Group, 3771 Nesconset Highway, Suite 101A, South Setauket, NY 11720",
+ "website": "https://www.executivedigitalgroup.com/",
+ "email": "info@executivedigitalgroup.com",
+ "facebook": "https://www.facebook.com/executivedigitalgroup/",
+ "instagram": "executivedigitalgroup",
+ "contact_url": "https://www.executivedigitalgroup.com/contact.html?type=assessment",
+ "contact_cta": {
+  "k": "For businesses",
+  "t": "Get a free IT assessment"
+ },
+ "actions": [
+  {
+   "t": "Call",
+   "i": "call",
+   "u": "tel:+16319824632",
+   "a": "call",
+   "pri": 1
+  },
+  {
+   "t": "Email",
+   "i": "mail",
+   "u": "mailto:info@executivedigitalgroup.com",
+   "a": "email"
+  },
+  {
+   "t": "Free IT assessment",
+   "i": "cal",
+   "u": "https://www.executivedigitalgroup.com/contact.html?type=assessment",
+   "a": "contact"
+  },
+  {
+   "t": "Website",
+   "i": "web",
+   "u": "https://www.executivedigitalgroup.com/",
+   "a": "website"
+  }
+ ],
+ "vcard": {
+  "n": "Executive Digital Group;;;;",
+  "fn": "Executive Digital Group",
+  "org": "Executive Digital Group",
+  "title": "Managed IT, cybersecurity and forensics"
+ },
+ "intro": {
+  "k": "Meet your neighbor",
+  "t": "IT, security and forensics, *all in one firm.*",
+  "text": "Executive Digital Group is a women-owned business in South Setauket, founded by Tiffany Graziano and her husband, Michael Graziano. Their managed IT services keep your computers, network, cloud apps and data running and secure, so you can focus on running your business. And when something goes wrong, they have the digital forensics and investigative experience to find out what happened. Michael served with the Suffolk County Police Department from 1995 until he retired as a Detective in 2019, including the Computer Crimes Unit."
+ },
+ "gallery_k": "From Executive Digital Group",
+ "gallery_t": "Tips and *the team*",
+ "gallery": [
+  {
+   "img": "img/edg-g1.webp",
+   "alt": "Michael R. Graziano, co-founder of Executive Digital Group"
+  },
+  {
+   "img": "img/edg-g2.webp",
+   "alt": "Executive Digital Group tip: think a device holds evidence? Don't reset it"
+  },
+  {
+   "img": "img/edg-g3.webp",
+   "alt": "Executive Digital Group tip: what to do when Microsoft 365 is down"
+  },
+  {
+   "img": "img/edg-g4.webp",
+   "alt": "Executive Digital Group checklist: 12 security questions for your IT provider"
+  },
+  {
+   "img": "img/edg-g5.webp",
+   "alt": "Executive Digital Group IT security check"
+  }
+ ],
+ "goals": {
+  "k": "How can they help?",
+  "t": "Pick *what you need*",
+  "chips_k": "Includes",
+  "items": [
+   {
+    "t": "Managed IT",
+    "h": "Support, monitoring and planning.",
+    "d": "Managed IT services that keep your computers, network, cloud apps and data running and secure.",
+    "b": [
+     "Fast, friendly help desk",
+     "Updates and health checks so problems are caught early",
+     "Backups and a plan to get running again fast"
+    ],
+    "c": [
+     "Help desk",
+     "Cloud & email",
+     "Networks",
+     "Backup",
+     "VOIP phones",
+     "IT strategy"
+    ],
+    "u": "https://www.executivedigitalgroup.com/managed-it-services.html",
+    "cta": "See managed IT"
+   },
+   {
+    "t": "Cybersecurity",
+    "h": "Protection for devices, email and data.",
+    "d": "Find and fix weaknesses before attackers do, and protect every computer, inbox and sign-in.",
+    "b": [
+     "Penetration testing and vulnerability scans",
+     "Endpoint protection and email security",
+     "Security awareness training for your staff"
+    ],
+    "c": [
+     "Pen testing",
+     "EDR",
+     "Email security",
+     "MFA",
+     "Ransomware recovery"
+    ],
+    "u": "https://www.executivedigitalgroup.com/cybersecurity.html",
+    "cta": "See cybersecurity"
+   },
+   {
+    "t": "Forensics",
+    "h": "Licensed, court-ready investigations.",
+    "d": "Evidence from computers, phones and the cloud, preserved properly, with clear expert testimony.",
+    "b": [
+     "Digital forensics and e-discovery",
+     "Mobile and email forensics",
+     "Expert testimony and litigation support"
+    ],
+    "c": [
+     "E-discovery",
+     "Phones",
+     "Email",
+     "Attorneys"
+    ],
+    "u": "https://www.executivedigitalgroup.com/forensics-investigations.html",
+    "cta": "See forensics"
+   },
+   {
+    "t": "Investigations",
+    "h": "Handled quietly.",
+    "d": "Online, workplace and personal investigations, handled discreetly from first call to final report.",
+    "b": [
+     "OSINT and dark web investigations",
+     "Internal and HR investigations",
+     "Cyber harassment and counter surveillance"
+    ],
+    "c": [
+     "OSINT",
+     "Dark web",
+     "HR",
+     "Hacked phone",
+     "Family matters"
+    ],
+    "u": "https://www.executivedigitalgroup.com/investigations.html",
+    "cta": "See investigations"
+   }
+  ]
+ },
+ "advantage": {
+  "k": "Why call EDG",
+  "t": "They know how systems *are built, attacked and investigated.*",
+  "text": "Executive Digital Group combines day-to-day IT and cybersecurity work with digital forensics and investigations. They work with law firms, businesses, professionals and private individuals, and every conversation is confidential."
+ },
+ "stats": [
+  {
+   "n": "2015",
+   "l": "EDG forensics work since"
+  },
+  {
+   "n": "24",
+   "l": "Years with Suffolk County PD"
+  },
+  {
+   "n": "CISSP",
+   "l": "Plus five GIAC certifications"
+  },
+  {
+   "n": "2",
+   "l": "Offices, NY and FL"
+  }
+ ],
+ "reviews": {
+  "t": "Worked with Executive Digital Group?",
+  "text": "Tell your neighbors how it went."
+ },
+ "faq_t": "Quick *answers*",
+ "faq": [
+  [
+   "Where is Executive Digital Group?",
+   "Their New York office is at 3771 Nesconset Highway, Suite 101A, South Setauket, NY 11720. They also have an office in Boca Raton, Florida."
+  ],
+  [
+   "What areas do they serve?",
+   "Managed IT and IT support for businesses across Suffolk and Nassau County and New York City, plus all of Upstate New York. Remote support is available anywhere in the U.S. and around the world."
+  ],
+  [
+   "What are their hours?",
+   "Monday to Friday, 9 AM to 5 PM Eastern. Existing clients who need IT support can call 631-982-4632 and choose support."
+  ],
+  [
+   "Do they offer a free IT assessment?",
+   "Yes. Businesses can request a free IT assessment through their website or by calling 631-982-4632."
+  ],
+  [
+   "Are they licensed for investigations?",
+   "Yes. Executive Digital Group is a licensed Florida investigative agency, License A2600213."
+  ],
+  [
+   "Is my information kept confidential?",
+   "Yes. Every matter is handled discreetly, and every conversation is confidential."
+  ]
+ ],
+ "final": {
+  "k": "Executive Digital Group",
+  "t": "Have a situation? *Talk to them today.*",
+  "text": "Call 631-982-4632 · Monday to Friday, 9 AM to 5 PM",
+  "btn": "Get a free IT assessment"
+ },
+ "side_sub": "Managed IT, cybersecurity & forensics",
+ "side_contact": "Free IT assessment",
+ "sticky_contact": "Free assessment",
+ "sticky_extra": {
+  "t": "Email",
+  "u": "mailto:info@executivedigitalgroup.com",
+  "a": "email"
+ },
+ "m2": true
+}
