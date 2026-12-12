@@ -421,5 +421,15 @@
 "pos": "50% 50%",
 "src": "img/3vl-digital-banner-v4.webp",
 "thumb": "t/vip-951-a3555d8e68-t240.webp"
+},
+"955": {
+"banner": true,
+"big1280": "t/vip-955-77092623dc-1280.webp",
+"big640": "t/vip-955-77092623dc-640.webp",
+"big960": "t/vip-955-77092623dc-960.webp",
+"logo": "t/vip-955-logo-14ab8c318c.webp",
+"pos": "50% 50%",
+"src": "img/edg-banner.webp",
+"thumb": "t/vip-955-77092623dc-t240.webp"
 }
 }
