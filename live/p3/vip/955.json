@@ -41,7 +41,7 @@
  "address_label": "Find them",
  "maps": "Executive Digital Group, 3771 Nesconset Highway, Suite 101A, South Setauket, NY 11720",
  "website": "https://www.executivedigitalgroup.com/",
- "email": "info@executivedigitalgroup.com",
+ "email": "mgraziano@executivedigitalgroup.com",
  "facebook": "https://www.facebook.com/executivedigitalgroup/",
  "instagram": "executivedigitalgroup",
  "contact_url": "https://www.executivedigitalgroup.com/contact.html?type=assessment",
@@ -60,7 +60,7 @@
   {
    "t": "Email",
    "i": "mail",
-   "u": "mailto:info@executivedigitalgroup.com",
+   "u": "mailto:mgraziano@executivedigitalgroup.com",
    "a": "email"
   },
   {
@@ -259,7 +259,7 @@
  "sticky_contact": "Free assessment",
  "sticky_extra": {
   "t": "Email",
-  "u": "mailto:info@executivedigitalgroup.com",
+  "u": "mailto:mgraziano@executivedigitalgroup.com",
   "a": "email"
  },
  "m2": true
