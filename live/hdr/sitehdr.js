@@ -15,15 +15,15 @@ var IC={search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="
  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>'};
-var CATS=[['Restaurants','/restaurant','<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 0-3 2-3 6s1 4 3 4v8"/>'],
- ['Home Services','/home-services','<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'],
- ['Contractors','/contractor','<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>'],
- ['Health & Wellness','/health-wellness','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
- ['Real Estate','/real-estate-services','<path d="M4 20V9l8-5 8 5v11z"/><path d="M9 13h6M9 16h6"/>'],
- ['Attorneys','/attorney','<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>'],
- ['Beauty','/beauty-personal-care','<path d="M6 4l8 8M14 4l-8 8"/><circle cx="6" cy="17" r="3"/><circle cx="16" cy="17" r="3"/>'],
- ['Financial','/financial-services','<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'],
- ['All categories','/categories','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>']];
+var CATS=[['Restaurants','/restaurant','<path d="M5 3v6.5a2 2 0 0 0 2 2V21M7 3v5M9 3v6.5a2 2 0 0 1-2 2"/>|<path d="M18.5 21V3c-2 1.5-3 4-3 7 0 1.5.8 2.2 3 2.2"/>','--c:#f97316;--d:#9a3412'],
+ ['Home Services','/home-services','<path d="M3 11l9-7 9 7M5 10v10h14V10"/>|<path d="M10 20v-5h4v5M16 6.3V4h2v3.8"/>','--c:#3b82f6;--d:#1e40af'],
+ ['Contractors','/contractor','<path d="M3 20h18M5 20v-9.5L12 5l7 5.5V20"/>|<path d="M9 17.5l4.4-4.4M12.6 10.6l3 3 1.6-1.6-3-3z"/>','--c:#f59e0b;--d:#92400e'],
+ ['Health & Wellness','/health-wellness','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>|<path d="M7.6 12.2h2.3l1.1-2.2 2 4.2 1.1-2h2.3"/>','--c:#10b981;--d:#065f46'],
+ ['Real Estate','/real-estate-services','<circle cx="8" cy="15.5" r="4"/><path d="M10.9 12.6L19.5 4"/>|<path d="M16.4 7.1l2.4 2.4M14 9.5l2 2"/><circle cx="8" cy="15.5" r="1.2"/>','--c:#f59e0b;--d:#0f766e'],
+ ['Attorneys','/attorney','<path d="M12 5v15M8 20h8M5 7h14"/>|<circle cx="12" cy="4.4" r="1.2"/><path d="M5 7l-2.6 6a2.6 2.6 0 0 0 5.2 0zM19 7l-2.6 6a2.6 2.6 0 0 0 5.2 0z"/>','--c:#e0a100;--d:#13233a'],
+ ['Beauty','/beauty-personal-care','<path d="M8.5 21h7v-8.5h-7zM9.8 12.5V9.2h4.4v3.3"/>|<path d="M10.2 9.2V6.6L13.8 4v5.2"/>','--c:#f43f5e;--d:#9f1239'],
+ ['Financial','/financial-services','<path d="M9 3.5h6l-1.5 3h-3zM10.5 6.5C6.6 8.6 4.5 12.2 4.5 15.4c0 3.6 3 5.6 7.5 5.6s7.5-2 7.5-5.6c0-3.2-2.1-6.8-6-8.9"/>|<path d="M13.8 12.3c-.3-.7-1-1.2-1.8-1.2-1.1 0-1.9.6-1.9 1.4 0 1.9 3.8 1 3.8 2.9 0 .8-.8 1.5-1.9 1.5-.9 0-1.6-.5-1.9-1.2M12 10v1.1M12 16.9v1"/>','--c:#16a34a;--d:#14532d'],
+ ['All categories','/categories','<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>|<rect x="13" y="4" width="7" height="7" rx="1.6"/>','--c:#2f7de1;--d:#13233a']];
 var STD=['/this-weekend','/events','/events-calendar'];
 var DEF=[['Home','/',[]],['Find a Local Business','/categories',[]],['Things to Do','/events',[['This Weekend','/this-weekend'],['All Events','/events'],['Events Calendar','/events-calendar']]],['Three Village Local Blog','/blog',[]],['Get the Mobile App','/app',[]]];
 /* stylesheet first (preloaded alongside this file) */
@@ -50,7 +50,7 @@ function header(){
   var right=(ac.login?'<a class="yh-tl" href="'+SITE+'/about/contact">Contact</a><a class="yh-tl yh-login" href="'+SITE+'/login"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Login</span></a>':
       ac.links.map(function(l){return '<a class="yh-tl yh-acct" href="'+esc(abs(l[1]))+'">'+esc(l[0])+'</a>'}).join(''));
   var mob=ac.login?'<a class="yh-mob" href="'+SITE+'/about/contact">Contact</a><a class="yh-mob" href="'+SITE+'/login">Login</a>':ac.links.map(function(l){return '<a class="yh-mob" href="'+esc(abs(l[1]))+'">'+esc(l[0])+'</a>'}).join('');
-  var cats=CATS.map(function(c){return '<a class="yh-q" href="'+SITE+c[1]+'"><span class="yh-qi"><svg viewBox="0 0 24 24" aria-hidden="true">'+c[2]+'</svg></span><span>'+esc(c[0])+'</span></a>'}).join('');
+  var cats=CATS.map(function(c){return '<a class="yh-q" href="'+SITE+c[1]+'"><span class="yh-qi" style="'+(c[3]||'')+'"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><g class="b">'+c[2].split('|')[0]+'</g><g class="a">'+c[2].split('|')[1]+'</g></svg></span><span>'+esc(c[0])+'</span></a>'}).join('');
   var d=document.createElement('div');d.id='tvl-sh';
   d.innerHTML='<header class="yh" data-nosnippet><div class="yh-in"><a class="yh-logo" href="'+SITE+'/" aria-label="Three Village Local home"><img src="'+LIVE+'hdr/logo-540.webp" width="167" height="52" alt="Three Village Local"></a>'+
     '<form class="yh-srch" action="/search_results" method="get" role="search"><span class="yh-si">'+IC.search+'</span><input type="search" name="q" placeholder="Search local businesses" aria-label="Search local businesses" autocomplete="off"><button type="submit">Search</button></form>'+

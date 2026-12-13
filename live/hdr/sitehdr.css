@@ -153,3 +153,21 @@ html.tvl-inapp #tvl-sh .yh-in{padding-top:8px}
 #tvl-sh a.yh-login svg{display:block}
 @media (max-width:1100px){#tvl-sh a.yh-tl.yh-login{display:inline-flex}}
 @media (max-width:900px){#tvl-sh a.yh-login{padding:7px 12px;font-size:13.5px}}
+/* category strip icons (12/12/2026): detailed line icons, navy with a gold accent, in a soft lit circle that lifts on hover/tap */
+#tvl-sh .yh-qi{width:30px;height:30px;background:radial-gradient(circle at 32% 26%,#fff 0,#f5f8fd 46%,#e2ebf7 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(19,35,58,.07),0 0 0 1px rgba(19,35,58,.08),0 4px 10px -5px rgba(19,35,58,.38);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+#tvl-sh .yh-qi svg.ci{width:17px;height:17px;fill:none!important;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#tvl-sh .yh-qi .ci .b{stroke:#13233a;stroke:var(--d,#13233a)}#tvl-sh .yh-qi .ci .a{stroke:#e0a100;stroke:var(--c,#e0a100)}
+#tvl-sh .yh-q{transition:background .25s}
+#tvl-sh .yh-q:hover .yh-qi,#tvl-sh .yh-q:active .yh-qi{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(19,35,58,.07),0 0 0 1px rgba(224,161,0,.45),0 8px 16px -6px rgba(19,35,58,.45)}
+@media (prefers-reduced-motion:reduce){#tvl-sh .yh-qi{transition:none}}
+#tvl-sh .yh-qi[style*="--c"]{background:radial-gradient(circle at 32% 26%,#fff 0,color-mix(in srgb,var(--c) 9%,#fff) 48%,color-mix(in srgb,var(--c) 22%,#fff) 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px color-mix(in srgb,var(--d) 10%,transparent),0 0 0 1px color-mix(in srgb,var(--c) 24%,transparent),0 4px 10px -5px color-mix(in srgb,var(--d) 45%,transparent)}
+#tvl-sh .yh-q:hover .yh-qi[style*="--c"],#tvl-sh .yh-q:active .yh-qi[style*="--c"]{box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px color-mix(in srgb,var(--d) 10%,transparent),0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent),0 8px 16px -6px color-mix(in srgb,var(--d) 55%,transparent)}
+/* phones: every tap target 44px+ (search box, Search, Login, menu, category pills) */
+@media(max-width:760px){
+#tvl-sh input[type=search],#tvl-sh input[type=text],#tvl-sh form input{min-height:44px!important;box-sizing:border-box}
+#tvl-sh form button{min-height:44px!important}
+#tvl-sh a.yh-login{min-height:44px!important;display:inline-flex!important;align-items:center}
+#tvl-sh .yh-mnu{min-width:44px!important;min-height:44px!important;align-items:center;justify-content:center}
+#tvl-sh .yh-q{min-height:44px!important;padding-top:6px!important;padding-bottom:6px!important;box-sizing:border-box}
+}
+@media(max-width:350px){#tvl-sh a.yh-login{font-size:0!important;width:44px;min-width:44px;padding:0!important;justify-content:center;gap:0!important}#tvl-sh a.yh-login svg{width:20px;height:20px}}
