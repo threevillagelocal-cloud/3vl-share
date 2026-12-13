@@ -182,3 +182,26 @@ html.tvl-inapp #tvl-sh .yh-in{padding-top:8px}
 #tvl-sf .yf-legal{gap:0 18px}
 #tvl-sf .yf-copy .yf-legal a{min-height:44px;display:inline-flex;align-items:center}
 }
+/* category chip strips (owner 12/13): glide-in, icon draw + tilt, hover lift + tint + color pulse. Motion only when allowed. */
+#tvl-sh .cmo-i{position:relative}
+#tvl-sh .cmo-i::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ #tvl-sh .cmo>a{opacity:0;transform:translateX(-18px);animation:none!important}
+ #tvl-sh .cmo.cmo-in>a{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--ci,0)*50ms)}
+ #tvl-sh .cmo.cmo-in>a .cmo-i{animation:cmotilt .9s cubic-bezier(.22,1,.36,1) calc(var(--ci,0)*50ms + 120ms) backwards}
+ #tvl-sh .cmo.cmo-in>a .cmo-i svg *{animation:cmodraw 1.1s cubic-bezier(.45,0,.2,1) calc(var(--ci,0)*50ms + 220ms) backwards}
+ #tvl-sh .cmo.cmo-done>a{transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .3s,box-shadow .35s;transition-delay:0s}
+ #tvl-sh .cmo>a:hover,#tvl-sh .cmo>a.cmo-t,#tvl-sh .cmo>a:focus-visible{transform:translateY(-2px)!important}
+ #tvl-sh .cmo>a:hover .cmo-i::after,#tvl-sh .cmo>a.cmo-t .cmo-i::after{animation:cmopulse .95s ease-out}
+ @keyframes cmotilt{from{transform:rotate(-14deg) scale(.82)}to{transform:none}}
+ @keyframes cmodraw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+ @keyframes cmopulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c,#2f7de1) 50%,transparent)}100%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c,#2f7de1) 0%,transparent)}}
+}
+#tvl-sh .cmo>a:hover,#tvl-sh .cmo>a.cmo-t,#tvl-sh .yh-qlin>a:hover{background:color-mix(in srgb,var(--c,#2f7de1) 11%,#fff)!important}
+#tvl-sh .cmo-w{position:relative;max-width:1240px;margin:0 auto}
+#tvl-sh .cmo-ar{position:absolute;top:calc(50% - 20px);width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#fff;color:#13233a;box-shadow:0 0 0 1px rgba(19,35,58,.1),0 6px 16px -6px rgba(19,35,58,.45);display:grid;place-items:center;cursor:pointer;z-index:2;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+#tvl-sh .cmo-ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tvl-sh .cmo-ar.rx-prev{left:4px}#tvl-sh .cmo-ar.rx-next{right:4px}
+#tvl-sh .cmo-ar:hover{transform:translateX(2px)}#tvl-sh .cmo-ar.rx-prev:hover{transform:translateX(-2px)}
+#tvl-sh .cmo-s .rx-prev,#tvl-sh .cmo-e .rx-next,#tvl-sh .cmo-n .cmo-ar{opacity:0;pointer-events:none}
+@media (max-width:760px){#tvl-sh .cmo-ar{display:none}}

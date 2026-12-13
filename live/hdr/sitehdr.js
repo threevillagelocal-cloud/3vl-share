@@ -107,3 +107,125 @@ if(!drawn&&window.MutationObserver){var mo=new MutationObserver(function(){tryDr
 document.addEventListener('DOMContentLoaded',function(){tryDraw();tryFoot()});
 if(document.readyState!=='loading')tryFoot();
 })();
+/* category chip strips (owner 12/13): glide in left to right, each icon draws itself once, hover lift + tint + soft color pulse,
+   slow auto-glide that pauses on hover/touch, arrows scroll with an eased momentum glide. Reduced motion: no motion at all. */
+(function () {
+  var D = document, W = window;
+  if (W.__chipmo) return; W.__chipmo = 1;
+  var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IO = 'IntersectionObserver' in W;
+  var SPEED = 16; /* px per second */
+  function now() { return W.performance ? performance.now() : Date.now(); }
+  function ease(t) { return 1 - Math.pow(1 - t, 4); }
+  function glideTo(s, x, ms, cb) {
+    var max = s.scrollWidth - s.clientWidth, x0 = s.scrollLeft, t0 = 0;
+    x = Math.max(0, Math.min(x, max));
+    if (s.__anim) cancelAnimationFrame(s.__anim);
+    s.__anim = 0;
+    if (RM || Math.abs(x - x0) < 1) { s.scrollLeft = x; if (cb) cb(); return; }
+    function f(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / ms);
+      s.scrollLeft = x0 + (x - x0) * ease(k);
+      if (k < 1) s.__anim = requestAnimationFrame(f); else { s.__anim = 0; if (cb) cb(); }
+    }
+    s.__anim = requestAnimationFrame(f);
+  }
+  function setup(s) {
+    if (s.__cmo) return;
+    var kids = [].slice.call(s.children).filter(function (a) { return a.tagName === 'A'; });
+    if (!kids.length) return;
+    s.__cmo = 1;
+    var wrap = s.parentElement && /(^| )rowx( |$)/.test(s.parentElement.className) ? s.parentElement : s;
+    var auto = s.getAttribute('data-chips') !== 'wrap';
+    if (wrap === s && auto) { /* a strip with no arrows yet (sitewide header): add the round prev/next arrows */
+      var w = D.createElement('div'); w.className = 'cmo-w cmo-s';
+      s.parentNode.insertBefore(w, s); w.appendChild(s);
+      ['prev', 'next'].forEach(function (k) {
+        var b = D.createElement('button'); b.type = 'button'; b.className = 'cmo-ar rx-' + k;
+        b.setAttribute('aria-label', k === 'prev' ? 'Scroll back' : 'More categories');
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (k === 'prev' ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6') + '"/></svg>';
+        w.appendChild(b);
+      });
+      var ends = function () {
+        var m = s.scrollWidth - s.clientWidth;
+        w.classList.toggle('cmo-s', s.scrollLeft < 6); w.classList.toggle('cmo-e', s.scrollLeft > m - 6); w.classList.toggle('cmo-n', m < 6);
+      };
+      s.addEventListener('scroll', ends, { passive: true }); W.addEventListener('resize', ends); ends();
+      wrap = w;
+    }
+    kids.forEach(function (a, i) {
+      a.style.setProperty('--ci', Math.min(i, 16));
+      var sv = a.querySelector('svg');
+      var ic = sv && sv.parentElement !== a ? sv.parentElement : null;
+      if (ic) {
+        ic.classList.add('cmo-i');
+        var c = ic.style.getPropertyValue('--c'), d = ic.style.getPropertyValue('--d');
+        if (c) a.style.setProperty('--c', c);
+        if (d) a.style.setProperty('--d', d);
+        [].forEach.call(sv.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse'), function (p) { p.setAttribute('pathLength', '1'); });
+      }
+      a.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse') return;
+        a.classList.add('cmo-t');
+        setTimeout(function () { a.classList.remove('cmo-t'); }, 650);
+      });
+    });
+    if (RM) return;
+    s.classList.add('cmo');
+    function arrive() {
+      if (s.__in) return; s.__in = 1;
+      requestAnimationFrame(function () {
+        s.classList.add('cmo-in');
+        setTimeout(function () { s.classList.add('cmo-done'); }, 1500);
+      });
+    }
+    var vis = true;
+    if (IO) {
+      new IntersectionObserver(function (es) {
+        vis = es[0].isIntersecting;
+        if (vis) arrive();
+      }, { rootMargin: '0px 0px -4% 0px' }).observe(s);
+    } else arrive();
+
+    /* arrows: eased momentum glide instead of a jump */
+    wrap.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.rx-prev,.rx-next');
+      if (!b || !wrap.contains(b)) return;
+      e.preventDefault(); e.stopPropagation();
+      var dir = /rx-prev/.test(b.className) ? -1 : 1;
+      var to = (s.__to != null && s.__anim ? s.__to : s.scrollLeft) + dir * Math.max(160, s.clientWidth * 0.72);
+      s.__to = Math.max(0, Math.min(to, s.scrollWidth - s.clientWidth));
+      hold = now() + 6000;
+      glideTo(s, s.__to, 820);
+    }, true);
+    if (!auto) return;
+
+    /* slow auto-glide: only in view, tab visible, nobody hovering/touching/focused */
+    var hold = now() + 3200, over = false, set = -1, last = 0, back = false, pos = s.scrollLeft;
+    function pause(ms) { hold = Math.max(hold, now() + ms); set = -1; }
+    wrap.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; });
+    wrap.addEventListener('pointerleave', function () { over = false; pause(1400); });
+    s.addEventListener('focusin', function () { over = true; });
+    s.addEventListener('focusout', function () { over = false; pause(1400); });
+    ['touchstart', 'wheel', 'pointerdown'].forEach(function (ev) {
+      s.addEventListener(ev, function () { if (s.__anim) { cancelAnimationFrame(s.__anim); s.__anim = 0; } pause(7000); }, { passive: true });
+    });
+    function tick(t) {
+      requestAnimationFrame(tick);
+      var dt = last ? Math.min(64, t - last) : 16; last = t;
+      var max = s.scrollWidth - s.clientWidth;
+      if (!vis || over || D.hidden || s.__anim || t < hold || max < 8) { pos = s.scrollLeft; set = -1; return; }
+      if (set >= 0 && Math.abs(s.scrollLeft - set) > 2) { pos = s.scrollLeft; pause(6000); return; }
+      if (back) { back = false; glideTo(s, 0, 1600, function () { pos = 0; pause(2200); }); return; }
+      pos += dt * SPEED / 1000;
+      if (pos >= max - 0.5) { pos = max; s.scrollLeft = max; back = true; pause(2600); return; }
+      s.scrollLeft = pos; set = s.scrollLeft;
+    }
+    requestAnimationFrame(tick);
+  }
+  function scan() { [].forEach.call(D.querySelectorAll('.qlin,.yh-qlin,[data-chips]'), setup); }
+  W.chipmo = scan;
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(scan, 0); }); else setTimeout(scan, 0);
+  W.addEventListener('load', scan);
+})();
