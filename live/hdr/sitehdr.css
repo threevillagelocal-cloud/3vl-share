@@ -171,3 +171,14 @@ html.tvl-inapp #tvl-sh .yh-in{padding-top:8px}
 #tvl-sh .yh-q{min-height:44px!important;padding-top:6px!important;padding-bottom:6px!important;box-sizing:border-box}
 }
 @media(max-width:350px){#tvl-sh a.yh-login{font-size:0!important;width:44px;min-width:44px;padding:0!important;justify-content:center;gap:0!important}#tvl-sh a.yh-login svg{width:20px;height:20px}}
+/* phones: footer links 44px+ tall (2-column list keeps it compact) */
+@media(max-width:760px){
+#tvl-sf .yf-c{gap:0}
+#tvl-sf .yf-c b{margin-bottom:4px}
+#tvl-sf .yf-c a{min-height:44px;display:flex;align-items:center;line-height:1.25;padding:3px 0}
+#tvl-sf .yf-soc{gap:10px}
+#tvl-sf .yf-soc a{width:44px;height:44px}
+#tvl-sf .yf-join{min-height:46px;align-items:center}
+#tvl-sf .yf-legal{gap:0 18px}
+#tvl-sf .yf-copy .yf-legal a{min-height:44px;display:inline-flex;align-items:center}
+}
