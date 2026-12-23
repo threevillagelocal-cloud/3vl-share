@@ -224,6 +224,8 @@ if(isResults||SMARTQ){
     '<div class="p3-vlist" id="p3vl"></div><h2 class="p3-more" id="p3more" hidden>More local businesses</h2><div class="p3-rgrid" id="p3rg"></div>';
   var first=$('.member_results.search_result');
   var root=mount(h,first?(first.closest('[itemprop="mainEntity"]')||first):($('.content_w_sidebar.member_results [itemprop="mainEntity"]')||$('.content_w_sidebar.member_results .grid-container')||$('.member_results_header')));
+  /* 12/22/2026: BD's own (hidden) h1 says the same words; make it a plain div so there is one main heading per page */
+  $$('.member_results_header h1').forEach(function(o){if(root.contains(o))return;var dv=document.createElement('div');dv.className=o.className;dv.innerHTML=o.innerHTML;dv.style.display='none';o.parentNode.replaceChild(dv,o)});
   /* specialty row under the hero on category + specialty pages (data: search/subcats.json, published nightly by 3vl-site-guard member-db) */
   (function(){var segs=path.split('/').filter(Boolean);if(q||segs.length!==1)return;var cur=segs[0];
     try{fetch('https://files.threevillagelocal.com/assets/search/subcats.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
