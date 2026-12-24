@@ -35,6 +35,8 @@ var CSS='#tvlss{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:99
 '.tvl-ns svg{flex:0 0 20px;width:20px;height:20px;opacity:.85}'+
 '.tvl-ns input{flex:1;min-width:0;background:transparent!important;border:0!important;outline:0;box-shadow:none!important;color:#fff!important;font:600 16px/1.2 inherit;padding:9px 4px!important;height:auto!important;margin:0!important}'+
 '.tvl-ns input::placeholder{color:rgba(255,255,255,.72);font-weight:500}'+
+// homepage box (.sbf) is WHITE: typed text must be dark (12/24/2026, it was white on white)
+'.sbf.tvl-ns input{color:#13233a!important;-webkit-text-fill-color:#13233a!important;caret-color:#13233a!important}'+
 '.tvl-ns button{flex:0 0 auto;border:0;border-radius:999px;padding:10px 18px;font:800 15px/1 inherit;color:#13233a;background:linear-gradient(180deg,#ffd76a,#ffc53d);cursor:pointer;white-space:nowrap;word-break:normal}'+
 '#tvlss.ss-fix{position:fixed;right:auto;top:auto}'+
 '@media (max-width:600px){.tvl-ns{margin:0 0 14px}.tvl-ns button{padding:10px 14px}#tvlss a.ss-r{padding:9px 12px}#tvlss .ss-n{font-size:15px}#tvlss .ss-b{display:none}}';
