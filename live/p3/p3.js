@@ -556,6 +556,35 @@ function add(){var s=document.querySelector('.list-social-links');if(!s)return f
 if(!add()){var n=0,iv=setInterval(function(){if(add()||++n>40)clearInterval(iv)},150);document.addEventListener('DOMContentLoaded',add)}
 })();
 
+/* Where we list (owner 12/29/2026): Three Village area first; elsewhere in Suffolk or Nassau case by case, mostly for
+   services we don't have locally; nothing outside Suffolk and Nassau. Shown at the top of BD's own sign-up form. */
+(function(){
+if(window.__p3area)return;
+var p=location.pathname.replace(/\/+$/,'');
+if(!/^\/checkout\/[^\/]+$/.test(p)||p==='/checkout/restaurant-partner'||p==='/checkout/9')return;
+window.__p3area=1;
+function add(){
+  var f=document.querySelector('form[name="signup_free"],form[name="whmcs_signup_paid"]');if(!f)return false;
+  if(document.getElementById('p3-area'))return true;
+  var paid=f.getAttribute('name')==='whmcs_signup_paid';
+  var st=document.createElement('style');
+  st.textContent='#p3-area{display:flex;gap:16px;align-items:flex-start;box-sizing:border-box;margin:0 0 26px;padding:18px 20px;border-radius:18px;border:1px solid #cfe0f7;background:linear-gradient(160deg,#fff 0%,#eef5ff 100%);box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(13,35,70,.09);text-align:left}'
+  +'#p3-area i{flex:0 0 auto;width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#4f97f2,#1450a8);box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 5px rgba(5,28,70,.35),0 8px 16px rgba(20,80,168,.32)}'
+  +'#p3-area svg{width:28px;height:28px;filter:drop-shadow(0 2px 2px rgba(5,28,70,.4))}'
+  +'#p3-area b{display:block;margin:0 0 4px;color:#13233a;font-size:18px;line-height:1.3;font-weight:800}'
+  +'#p3-area p{margin:0;color:#41506a;font-size:15.5px;line-height:1.5;word-break:normal;overflow-wrap:normal}'
+  +'#p3-area a{color:#1450a8;font-weight:700;text-decoration:underline}'
+  +'@media (max-width:600px){#p3-area{padding:16px;gap:13px}#p3-area i{width:42px;height:42px;border-radius:13px}#p3-area svg{width:24px;height:24px}#p3-area b{font-size:17px}#p3-area p{font-size:15px}}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='p3-area';d.setAttribute('role','note');
+  d.innerHTML='<i aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a7.3 7.3 0 0 0-7.3 7.3c0 5.2 7.3 12.7 7.3 12.7s7.3-7.5 7.3-12.7A7.3 7.3 0 0 0 12 2z"/><circle cx="12" cy="9.2" r="2.9" fill="#ffc53d"/></svg></i>'
+   +'<div><b>For businesses in the Three Village area</b><p>Somewhere else in Suffolk or Nassau County? '
+   +(paid?'Please <a href="/about/contact">contact us</a> before you sign up.':'You can still sign up.')
+   +' We look at those case by case, mostly for services we don\u2019t have locally. We can\u2019t list businesses outside Suffolk and Nassau.</p></div>';
+  f.insertBefore(d,f.firstChild);return true}
+if(!add()){var n=0,iv=setInterval(function(){if(add()||++n>40)clearInterval(iv)},150);document.addEventListener('DOMContentLoaded',add)}
+})();
+
 /* Restaurant Partner checkout (/checkout/restaurant-partner = BD plan 9, owner 10/20/2026): premium look the whole way through.
    Restyles BD's own sign-up form in place; the form fields, payment and submit are BD's and untouched. */
 (function(){
